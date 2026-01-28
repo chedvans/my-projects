@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת תיאום מתנדבים</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>מערכת תיאום מתנדבים</h1>
+            <p>ניהול בקשות עזרה ותיאום מתנדבים</p>
+        </header>
+
+        <!-- פילטרים -->
+        <div class="filters-section">
+            <h2>סינון בקשות</h2>
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="locationFilter">מיקום:</label>
+                    <select id="locationFilter">
+                        <option value="">כל המיקומים</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="statusFilter">סטטוס:</label>
+                    <select id="statusFilter">
+                        <option value="">כל הסטטוסים</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="priorityFilter">עדיפות:</label>
+                    <select id="priorityFilter">
+                        <option value="">כל העדיפויות</option>
+                    </select>
+                </div>
+                
+                <button id="resetBtn" class="btn btn-secondary">נקה סינון</button>
+            </div>
+        </div>
+
+        <!-- רשימת בקשות -->
+        <div class="requests-section">
+            <h2>בקשות עזרה</h2>
+            <div id="loadingSpinner" class="spinner" style="display: none;">טוען...</div>
+            <div id="requestsList" class="requests-list"></div>
+        </div>
+    </div>
+
+    <!-- Modal לפרטי בקשה -->
+    <div id="requestModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="requestDetails"></div>
+        </div>
+    </div>
+
+    <!-- Modal להתנדבות -->
+    <div id="volunteerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-volunteer">&times;</span>
+            <h2>התנדבות לבקשה</h2>
+            
+            <div class="volunteer-options">
+                <div class="option-card">
+                    <h3>מתנדב קיים</h3>
+                    <form id="existingVolunteerForm">
+                        <input type="text" id="personalCode" placeholder="הכנס קוד אישי" required>
+                        <button type="submit" class="btn btn-primary">אני מתנדב</button>
+                    </form>
+                </div>
+                
+                <div class="divider">או</div>
+                
+                <div class="option-card">
+                    <h3>מתנדב חדש</h3>
+                    <button id="newVolunteerBtn" class="btn btn-success">רישום מתנדב חדש</button>
+                </div>
+            </div>
+            
+            <!-- טופס רישום מתנדב חדש -->
+            <div id="newVolunteerForm" style="display: none;">
+                <h3>פרטי מתנדב חדש</h3>
+                <form id="registerVolunteerForm">
+                    <input type="text" id="firstName" placeholder="שם פרטי" required>
+                    <input type="text" id="lastName" placeholder="שם משפחה" required>
+                    <input type="tel" id="phone" placeholder="טלפון" required>
+                    
+                    <div class="specialties-group">
+                        <label>התמחויות:</label>
+                        <div id="specialtiesList"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">שמור והתנדב</button>
+                    <button type="button" id="cancelNewVolunteer" class="btn btn-secondary">ביטול</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
